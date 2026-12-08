@@ -144,8 +144,11 @@ CSS = """
 [data-testid="stChatInput"]{background:var(--ivory); border:1px solid var(--deep); border-radius:0;
   box-shadow:6px 6px 0 var(--rose); transition:box-shadow .25s ease, transform .25s ease;}
 [data-testid="stChatInput"]:focus-within{box-shadow:9px 9px 0 var(--rose); transform:translate(-2px,-2px);}
-[data-testid="stChatInput"] textarea{font-family:var(--sans); color:var(--deep); background:transparent;}
-[data-testid="stChatInput"] textarea::placeholder{color:var(--indigo); opacity:.65;}
+[data-testid="stChatInput"] > div, [data-testid="stChatInput"] div[data-baseweb="textarea"],
+[data-testid="stChatInput"] div[data-baseweb="base-input"]{background:var(--ivory) !important; border-radius:0 !important; border:none !important;}
+[data-testid="stChatInput"] textarea{font-family:var(--sans); color:#1A1D46 !important;
+  -webkit-text-fill-color:#1A1D46 !important; caret-color:#1A1D46; background:transparent !important;}
+[data-testid="stChatInput"] textarea::placeholder{color:#3B3B5E !important; -webkit-text-fill-color:#3B3B5E !important; opacity:.65;}
 [data-testid="stChatInputSubmitButton"]{background:var(--deep) !important; color:var(--ivory) !important;
   border-radius:50% !important; transition:transform .25s ease;}
 [data-testid="stChatInputSubmitButton"]:hover{transform:scale(1.1) rotate(-8deg);}
