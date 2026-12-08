@@ -231,18 +231,19 @@ def suggest(text):
     ss.pending = text
 
 
-# top bar: brand, new topic, API key
-bar = st.columns([6, 1.5, 1.2], vertical_alignment="center")
+# top bar: brand, new topic
+bar = st.columns([7.2, 1.5], vertical_alignment="center")
 bar[0].markdown(f'<div class="brand">{MARK}Contra</div>', unsafe_allow_html=True)
 bar[1].button("New topic", on_click=reset, use_container_width=True)
-with bar[2].popover("API key", use_container_width=True):
-    api_key = st.text_input("Gemini API key", type="password", value=os.environ.get("GEMINI_API_KEY", ""))
+
+# API key is read privately, not shown on screen
+api_key = os.environ.get("GEMINI_API_KEY", "")
 
 # read new input (typed or from a suggestion button)
 prompt = st.chat_input("State an opinion...") or ss.pop("pending", None)
 if prompt:
     if not api_key:
-        ss.notice = "Add your Gemini API key (top right) to begin."
+       ss.notice = "Contra is not available right now. Please try later."
     else:
         ss.notice = ""
         ss.messages.append({"role": "user", "text": prompt})
